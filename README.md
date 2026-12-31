@@ -32,7 +32,7 @@
 
 PS5 HOME STORE is a homebrew app store that runs natively on the PS5. Title ID `PPSA99001`.
 It is an alpha; the current version is the newest one on the
-[releases page](https://github.com/darkxex/PS5 HOME STORE/releases).
+[releases page](https://github.com/aramalzaki/PS5-HOME-STORE/releases).
 
 > [!WARNING]
 > **PS5 HOME STORE includes an exact-title one-shot helper built from upstream
