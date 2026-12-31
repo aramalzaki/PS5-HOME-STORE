@@ -93,7 +93,7 @@ int main()
     const std::string own = "https://store.example/api/v1/";
     const std::string file = "https://store.example/files/PPSA99001.zip";
     const std::string github =
-        "https://github.com/owner/PS5 HOME STORE/releases/download/v1.000.104/PPSA99001.zip";
+        "https://github.com/aramalzaki/PS5-HOME-STORE/releases/download/v1.000.104/PPSA99001.zip";
     // The custom catalog's own host serves the store's archive, as it does any app's.
     assert(attempt(file, own) == Asked{file});
     assert(attempt("https://STORE.example/files/PPSA99001.zip", own) ==
