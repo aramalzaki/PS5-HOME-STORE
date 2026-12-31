@@ -757,7 +757,7 @@ void Service::run()
             continue;
         const auto probe = system::probe_storage(path);
         const bool work_safe =
-            system::work_path_unscanned(scan_policy, drive + "/prosperostore/staging/PPSA99001");
+            system::work_path_unscanned(scan_policy, drive + "/ps5-home-store/staging/PPSA99001");
         hui::sys::log(
             "[STORE] storage path=%s fs=%s available=%llu rename=%d work-safe=%d error=%s",
             path.c_str(), probe.filesystem.c_str(),
