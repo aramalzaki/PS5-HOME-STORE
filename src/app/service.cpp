@@ -1,4 +1,4 @@
-// ProsperoStore - Catalog cache and HTTPS never run on the render thread.
+// PS5 HOME STORE - Catalog cache and HTTPS never run on the render thread.
 // Copyright (C) 2026 BlackBearReloaded
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -171,7 +171,7 @@ bool Service::load_policy(system::ScanPolicy &out, std::vector<std::string> *not
         out = installer_environment->policy;
         return true;
     }
-    if (root_ != "/data/prosperostore")
+    if (root_ != "/data/ps5-home-store")
         return false;
     std::string configuration, manual, policy_error;
     const bool configured =
@@ -382,7 +382,7 @@ void Service::run_installer()
     else
     {
         environment.root = root_;
-        environment.self = "PPSA99000";
+        environment.self = "PPSA99001";
         environment.self_version = version_;
         // Release files come from GitHub, or from the host of the custom catalog that lists the
         // app: environment.catalog, set for each job from its record (Entry::catalog_api).
@@ -392,11 +392,11 @@ void Service::run_installer()
 #ifdef STORE_DEVELOPMENT
             // A scripted self-update reads its archive from the console, since
             // no newer store is published while it is being tested.
-            if (url.ends_with("/dev/PPSA99000.zip"))
+            if (url.ends_with("/dev/PPSA99001.zip"))
             {
                 // In pieces, as a download arrives: never the whole archive in memory.
                 net::Response response;
-                const int file = open("/data/prosperostore/dev/self.zip", O_RDONLY);
+                const int file = open("/data/ps5-home-store/dev/self.zip", O_RDONLY);
                 std::vector<char> piece(256 * 1024);
                 std::uint64_t total = 0;
                 bool ok = file >= 0;
@@ -491,22 +491,22 @@ void Service::run_installer()
         {
             // The console started the old store once more after its update.
             broken =
-                i18n::trs("ProsperoStore is finishing its own update. Close it and open it again.");
+                i18n::trs("PS5 HOME STORE is finishing its own update. Close it and open it again.");
             Update notice;
             notice.kind = Update::Kind::job;
             notice.entry.id = environment.self;
             notice.ok = true;
             notice.restart = true;
-            notice.message = i18n::trs("ProsperoStore was updated");
+            notice.message = i18n::trs("PS5 HOME STORE was updated");
             notice.detail = i18n::trs("The console is still running the previous version. Close "
-                                      "ProsperoStore, restart the console and open it again.");
+                                      "PS5 HOME STORE, restart the console and open it again.");
             publish(std::move(notice));
         }
         else if (!recovered.operation.empty())
         {
             Update notice;
             notice.kind = Update::Kind::notice;
-            notice.message = i18n::trs("ProsperoStore recovered");
+            notice.message = i18n::trs("PS5 HOME STORE recovered");
             notice.detail = i18n::trf("An interrupted {0} was cleaned up.", {recovered.operation});
             publish(std::move(notice));
             rescan();
@@ -635,7 +635,7 @@ void Service::run_installer()
             std::string message, detail;
             if (result.ok && result.operation == "self-update")
             {
-                message = i18n::trs("Updating ProsperoStore");
+                message = i18n::trs("Updating PS5 HOME STORE");
                 detail = i18n::trs("It closes now. A notification says when the new version is "
                                    "in place; then open it again.");
             }
@@ -647,14 +647,14 @@ void Service::run_installer()
                                                                     : "{0} installed",
                                     {name});
                 detail = i18n::trs(
-                    result.restart ? "Close ProsperoStore and open it again to finish. If the "
+                    result.restart ? "Close PS5 HOME STORE and open it again to finish. If the "
                                      "old version opens, restart the console first."
                     : result.operation == "uninstall"
                         ? (unregistered == 0 ? "It is off the home screen. Its saved data stays."
                                              : "Its saved data stays. Its home-screen tile goes "
                                                "after a restart.")
                     : result.operation == "adopt"
-                        ? "ProsperoStore will offer its updates from now on."
+                        ? "PS5 HOME STORE will offer its updates from now on."
                     : result.operation == "update"
                         ? "The new version is in place. Give the console a few minutes "
                           "before starting it."
@@ -757,7 +757,7 @@ void Service::run()
             continue;
         const auto probe = system::probe_storage(path);
         const bool work_safe =
-            system::work_path_unscanned(scan_policy, drive + "/prosperostore/staging/PPSA99000");
+            system::work_path_unscanned(scan_policy, drive + "/prosperostore/staging/PPSA99001");
         hui::sys::log(
             "[STORE] storage path=%s fs=%s available=%llu rename=%d work-safe=%d error=%s",
             path.c_str(), probe.filesystem.c_str(),
@@ -1055,7 +1055,7 @@ void Service::run()
     }
 }
 
-// Once per launch, after the catalog: is a newer ProsperoStore listed? Any
+// Once per launch, after the catalog: is a newer PS5 HOME STORE listed? Any
 // failure means "unknown", and unknown shows nothing.
 void Service::check_store_update()
 {
@@ -1063,11 +1063,11 @@ void Service::check_store_update()
     notice.kind = Update::Kind::store_update;
     {
         std::lock_guard lock(mutex_);
-        const auto version = versions_.find("PPSA99000");
+        const auto version = versions_.find("PPSA99001");
         if (version == versions_.end() || !catalog::update_available(version_, version->second))
             return;
         const auto app = std::find_if(entries_.begin(), entries_.end(),
-                                      [](const auto &entry) { return entry.id == "PPSA99000"; });
+                                      [](const auto &entry) { return entry.id == "PPSA99001"; });
         if (app == entries_.end())
             return;
         notice.message = app->version;
