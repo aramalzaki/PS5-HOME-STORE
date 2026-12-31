@@ -58,7 +58,7 @@ It is an alpha; the current version is the newest one on the
 - **Updates** - apps installed with the store are offered their newer versions (the Updates
   section, or Update all). A running app is never touched until it is closed. An update replaces
   the app's whole folder; the previous folder, with anything you had put inside it, is kept in
-  `/data/ps5-home-store/previous/<TITLE ID>` (or `prosperostore/previous` on the app's drive) until
+  `/data/ps5-home-store/previous/<TITLE ID>` (or `ps5-home-store/previous` on the app's drive) until
   that app's next update, so files of yours are never lost. Move them back by FTP if you need them.
 - **Clean uninstalls** - hold the Uninstall button: the app's folder goes and so does its
   home-screen tile. Its saved data stays.
@@ -69,7 +69,7 @@ It is an alpha; the current version is the newest one on the
 - **Any install location** - the folders ShadowMountPlus scans on the internal drive, an extended
   drive or a USB drive, chosen in **Settings**.
 - **It updates itself** - when a newer PS5 HOME STORE is listed, its own page offers it; see
-  [Updating PS5 HOME STORE](#updating-prosperostore).
+  [Updating PS5 HOME STORE](#updating-ps5-home-store).
 - **Your language** - English, Spanish, French, Portuguese, Japanese, German, Dutch, Turkish and
   Simplified Chinese. The store starts in the PS5's own language (Spanish for Spain and Latin America
   alike) and falls back to English for any other; **Settings > Language** picks one. Only the store's own words change: an
@@ -93,7 +93,7 @@ It is an alpha; the current version is the newest one on the
 1. Make sure the console runs ShadowMountPlus 1.7beta4 or newer and a payload loader on port 9021
    (see the warning above).
 2. Download `PPSA99001.zip` from the release and unzip it. A release ZIP built by the workflow can
-   be checked with `gh attestation verify PPSA99001.zip -R blackbearrevived/PS5 HOME STORE`
+   be checked with `gh attestation verify PPSA99001.zip -R aramalzaki/PS5-HOME-STORE`
    (GitHub CLI); this covers releases built by GitHub Actions from now on, not earlier ones.
 3. Copy the `PPSA99001` folder into a folder ShadowMountPlus scans, for example
    `/data/homebrew`, so that `eboot.bin` ends up at `/data/homebrew/PPSA99001/eboot.bin` (not one
@@ -137,7 +137,7 @@ migration would cross drives. Resolve the reported conflict or move the files
 to the chosen folder first.
 
 An update made with PS5 HOME STORE 1.000.050 or older left those folders in the
-store's own `prosperostore/previous/PPSA99008/assets`, where ProsperoEden does
+store's own `ps5-home-store/previous/PPSA99008/assets`, where ProsperoEden does
 not look. The next update of ProsperoEden moves them to `/data/prosperoeden` by
 the same rules, before that previous folder is replaced. If the same folder
 holds files both there and in the installed app, the update is refused and
