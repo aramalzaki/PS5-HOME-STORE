@@ -818,7 +818,7 @@ int main()
                 };
                 if (stat((std::string(storage_root) + "/dev/self.zip").c_str(), &archive) == 0)
                     entry.size = static_cast<std::uint64_t>(archive.st_size);
-                entry.artifact = "https://github.com/darkxex/PS5 HOME STORE/releases/"
+                entry.artifact = "https://github.com/aramalzaki/PS5-HOME-STORE/releases/"
                                  "download/dev/PPSA99001.zip";
                 // Or a real release on GitHub: its address and size in dev/self.url and
                 // dev/self.size, downloaded through the store's transport like any release.
