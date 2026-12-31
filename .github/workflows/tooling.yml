@@ -1,4 +1,4 @@
-# ProsperoStore - Lint, test, build the release ZIP, and publish it for a version tag.
+# PS5 HOME STORE - Lint, test, build the release ZIP, and publish it for a version tag.
 # Copyright (C) 2026 BlackBearReloaded
 # SPDX-License-Identifier: GPL-3.0-or-later
 name: Build
@@ -129,7 +129,7 @@ jobs:
             echo "artifact=${GITHUB_REPOSITORY##*/}-PR$PR_NUMBER-$short" >> "$GITHUB_OUTPUT"
             echo "BUILD_LABEL=PR $PR_NUMBER, $short" >> "$GITHUB_ENV"
           else
-            echo "artifact=prosperostore-$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+            echo "artifact=PS5-HOME-STORE-$GITHUB_SHA" >> "$GITHUB_OUTPUT"
           fi
 
       # Formatting, licence headers, scripts and assets. Static analysis (clang-tidy) takes
@@ -221,7 +221,7 @@ jobs:
         run: >-
           gh run download "$GITHUB_RUN_ID"
           --repo "$GITHUB_REPOSITORY"
-          --name "prosperostore-$GITHUB_SHA"
+          --name "PS5-HOME-STORE-$GITHUB_SHA"
           --dir release
 
       - name: Publish the release
@@ -246,7 +246,7 @@ jobs:
               --repo "$GITHUB_REPOSITORY" \
               --verify-tag \
               --generate-notes \
-              --title "ProsperoStore ${TAG#v} (alpha)"
+              --title "PS5 HOME STORE ${TAG#v} (alpha)"
             exit 0
           fi
           existing=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')
