@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="sce_sys/icon0.png" width="128" alt="ProsperoStore icon">
+  <img src="sce_sys/icon0.png" width="128" alt="PS5 HOME STORE icon">
 </p>
 
-<h1 align="center">ProsperoStore</h1>
+<h1 align="center">PS5 HOME STORE</h1>
 
 <p align="center">
   <strong>The native PS5 app store for <a href="https://prosperostore.net">prosperostore.net</a></strong>
@@ -13,13 +13,13 @@
 </p>
 
 > [!TIP]
-> **By default, ProsperoStore uses [prosperostore.net](https://prosperostore.net)**, the community
+> **By default, PS5 HOME STORE uses [prosperostore.net](https://prosperostore.net)**, the community
 > catalog of PS5 homebrew. Browse it on the web at **[prosperostore.net](https://prosperostore.net)**, then
 > install from the console with one button. The catalog is signed, and every download is checked
 > against it before anything touches your console.
 
 > [!IMPORTANT]
-> **ProsperoStore is an aggregator.** It lists and installs apps; it doesn't build, maintain or
+> **PS5 HOME STORE is an aggregator.** It lists and installs apps; it doesn't build, maintain or
 > support them. Each app belongs to its own developer. For a bug, a question or a feature request
 > about an app, go to that app's GitHub repository (the QR code on its page in the store opens its
 > page on [prosperostore.net](https://prosperostore.net), which links to the source) and contact its
@@ -27,15 +27,15 @@
 > uninstalling.
 
 <p align="center">
-  <img src="docs/media/home.jpg" width="900" alt="ProsperoStore's Discover screen on a PS5">
+  <img src="docs/media/home.jpg" width="900" alt="PS5 HOME STORE's Discover screen on a PS5">
 </p>
 
-ProsperoStore is a homebrew app store that runs natively on the PS5. Title ID `PPSA99000`.
+PS5 HOME STORE is a homebrew app store that runs natively on the PS5. Title ID `PPSA99001`.
 It is an alpha; the current version is the newest one on the
-[releases page](https://github.com/darkxex/ProsperoStore/releases).
+[releases page](https://github.com/aramalzaki/PS5-HOME-STORE/releases).
 
 > [!WARNING]
-> **ProsperoStore includes an exact-title one-shot helper built from upstream
+> **PS5 HOME STORE includes an exact-title one-shot helper built from upstream
 > [PS5-Lapy-JB-Daemon](https://github.com/mpereiraesaa/PS5-Lapy-JB-Daemon).** The PS5 jailbreak
 > environment must provide [ShadowMountPlus](https://github.com/drakmor/ShadowMountPlus)
 > ([1.7beta4](https://github.com/drakmor/ShadowMountPlus/releases/tag/1.7beta4) or newer
@@ -58,18 +58,18 @@ It is an alpha; the current version is the newest one on the
 - **Updates** - apps installed with the store are offered their newer versions (the Updates
   section, or Update all). A running app is never touched until it is closed. An update replaces
   the app's whole folder; the previous folder, with anything you had put inside it, is kept in
-  `/data/prosperostore/previous/<TITLE ID>` (or `prosperostore/previous` on the app's drive) until
+  `/data/ps5-home-store/previous/<TITLE ID>` (or `ps5-home-store/previous` on the app's drive) until
   that app's next update, so files of yours are never lost. Move them back by FTP if you need them.
 - **Clean uninstalls** - hold the Uninstall button: the app's folder goes and so does its
   home-screen tile. Its saved data stays.
 - **Fast file work** - unpacking and removing run in a helper started through the payload loader,
   which the console does not slow down: Kodi's 2,700 files unpack in about 25 seconds.
 - **Apps you installed by hand** - an app the catalog lists can be handed over to the store
-  (Manage with ProsperoStore) and is updated from then on.
+  (Manage with PS5 HOME STORE) and is updated from then on.
 - **Any install location** - the folders ShadowMountPlus scans on the internal drive, an extended
   drive or a USB drive, chosen in **Settings**.
-- **It updates itself** - when a newer ProsperoStore is listed, its own page offers it; see
-  [Updating ProsperoStore](#updating-prosperostore).
+- **It updates itself** - when a newer PS5 HOME STORE is listed, its own page offers it; see
+  [Updating PS5 HOME STORE](#updating-ps5-home-store).
 - **Your language** - English, Spanish, French, Portuguese, Japanese, German, Dutch, Turkish and
   Simplified Chinese. The store starts in the PS5's own language (Spanish for Spain and Latin America
   alike) and falls back to English for any other; **Settings > Language** picks one. Only the store's own words change: an
@@ -85,27 +85,27 @@ It is an alpha; the current version is the newest one on the
 
 > [!TIP]
 > **Use [ShadowMountPlus 1.7beta4](https://github.com/drakmor/ShadowMountPlus/releases/tag/1.7beta4)
-> or newer**, especially on newer firmware. It mounts ProsperoStore from the folder (or drive) you
+> or newer**, especially on newer firmware. It mounts PS5 HOME STORE from the folder (or drive) you
 > copy it to, and it also mounts `/data` and USB and extended storage drives into the app's
 > sandbox. Older versions may not register the store or give it access to `/data`, which shows
 > as "Read only" in the store.
 
 1. Make sure the console runs ShadowMountPlus 1.7beta4 or newer and a payload loader on port 9021
    (see the warning above).
-2. Download `PPSA99000.zip` from the release and unzip it. A release ZIP built by the workflow can
-   be checked with `gh attestation verify PPSA99000.zip -R blackbearrevived/ProsperoStore`
+2. Download `PPSA99001.zip` from the release and unzip it. A release ZIP built by the workflow can
+   be checked with `gh attestation verify PPSA99001.zip -R aramalzaki/PS5-HOME-STORE`
    (GitHub CLI); this covers releases built by GitHub Actions from now on, not earlier ones.
-3. Copy the `PPSA99000` folder into a folder ShadowMountPlus scans, for example
-   `/data/homebrew`, so that `eboot.bin` ends up at `/data/homebrew/PPSA99000/eboot.bin` (not one
+3. Copy the `PPSA99001` folder into a folder ShadowMountPlus scans, for example
+   `/data/homebrew`, so that `eboot.bin` ends up at `/data/homebrew/PPSA99001/eboot.bin` (not one
    folder deeper).
-4. Wait a few seconds for ShadowMountPlus to add it to the home screen, then open ProsperoStore.
+4. Wait a few seconds for ShadowMountPlus to add it to the home screen, then open PS5 HOME STORE.
 
 > [!NOTE]
 > **"Can't start the game or app" (CE-107750-0) after copying the folder?** The console only
 > starts an app whose files are open to every user (permissions `777`), and what copies the files
 > decides their permissions. Some FTP servers and programs upload them as `755` or `644`.
 >
-> - Set `PPSA99000` and everything inside it to `777` with your FTP program (often "File
+> - Set `PPSA99001` and everything inside it to `777` with your FTP program (often "File
 >   permissions", applied to subfolders and files), then open the store again.
 > - To avoid it next time: the [ftpsrv](https://github.com/ps5-payload-dev/ftpsrv) payload writes
 >   uploads with the right permissions, and in WinSCP a transfer preset with "Set permissions"
@@ -120,7 +120,7 @@ It is an alpha; the current version is the newest one on the
 > a console kept offline often has the wrong date. The store's debug log shows the clock it saw
 > (`console clock:`).
 
-The store keeps its own data in `/data/prosperostore` (settings, cache, install records and
+The store keeps its own data in `/data/ps5-home-store` (settings, cache, install records and
 logs), outside the app's folder, so updates keep it.
 
 ### Updating older ProsperoEden installations
@@ -136,8 +136,8 @@ a custom game-files folder is selected, settings cannot be read safely, or the
 migration would cross drives. Resolve the reported conflict or move the files
 to the chosen folder first.
 
-An update made with ProsperoStore 1.000.050 or older left those folders in the
-store's own `prosperostore/previous/PPSA99008/assets`, where ProsperoEden does
+An update made with PS5 HOME STORE 1.000.050 or older left those folders in the
+store's own `ps5-home-store/previous/PPSA99008/assets`, where ProsperoEden does
 not look. The next update of ProsperoEden moves them to `/data/prosperoeden` by
 the same rules, before that previous folder is replaced. If the same folder
 holds files both there and in the installed app, the update is refused and
@@ -155,7 +155,7 @@ console test harness.
 | Open, install, update | Cross | Enter or Space |
 | Back, close | Circle | Escape or Backspace |
 | Previous / next section (they go round) | L1 / R1 | Shift+Tab / Tab, or Page Up / Page Down |
-| Close ProsperoStore | Hold Circle on the home page | Hold Escape |
+| Close PS5 HOME STORE | Hold Circle on the home page | Hold Escape |
 | Search | Triangle | / or F3 |
 | Downloads; hold to uninstall on an app's page | Square | Delete or F2 |
 | Settings | Options | F10 or the Menu key |
@@ -163,16 +163,16 @@ console test harness.
 | Like or comment, on an app's page | Touchpad | F6 |
 | To an app's comments and back to the top, on its page | R2 (L2 also goes back) | F7 |
 
-## Updating ProsperoStore
+## Updating PS5 HOME STORE
 
-When [prosperostore.net](https://prosperostore.net) lists a newer ProsperoStore, the store asks when it
+When [prosperostore.net](https://prosperostore.net) lists a newer PS5 HOME STORE, the store asks when it
 opens: **Update now**, **What's new** (the release notes) or **Skip**. The store's own page
-(**Settings > ProsperoStore**) offers the update too. It downloads and unpacks like any app; then
+(**Settings > PS5 HOME STORE**) offers the update too. It downloads and unpacks like any app; then
 the store closes, a small helper started through the payload loader puts the new files in place,
 and a notification says when to open it again. The next start runs the new version. Versions
 before 1.000.020 show a short notice at the top right instead of the question.
 
-Updating from inside the store is the easy way. To update by hand, replace the `PPSA99000` folder
+Updating from inside the store is the easy way. To update by hand, replace the `PPSA99001` folder
 with the one from the new release; if the console then says it can't start the app, see the note
 about permissions under [Install](#install).
 
@@ -209,8 +209,8 @@ The store can play your own song under its screens instead of the one it ships w
 1. Get an MP3 file, mono or stereo, at any sample rate from 8 kHz to 96 kHz (44.1 kHz is fine;
    the store converts it to the console's 48 kHz).
 2. Name it exactly `background.mp3`.
-3. Copy it by FTP to `/data/prosperostore/`, the folder the store creates the first time it opens.
-4. Close ProsperoStore and open it again. The file is read when the store starts.
+3. Copy it by FTP to `/data/ps5-home-store/`, the folder the store creates the first time it opens.
+4. Close PS5 HOME STORE and open it again. The file is read when the store starts.
 
 The song then plays in a loop in place of the shipped one. To go back to the original music,
 delete `background.mp3` and restart the store. If the file can't be played (it is damaged or isn't
@@ -230,8 +230,8 @@ the store can keep its settings.
 Send one of these with your report:
 
 - a photo of **About**, where the **Debug trace** section lists the steps (scroll for all of it);
-- the file `/data/prosperostore/debug-trace.txt`, fetched by FTP;
-- if the store couldn't write to `/data`: `ProsperoStore-debug-trace.txt` on a USB drive that was
+- the file `/data/ps5-home-store/debug-trace.txt`, fetched by FTP;
+- if the store couldn't write to `/data`: `PS5 HOME STORE-debug-trace.txt` on a USB drive that was
   plugged in before the store was opened.
 
 Say which console and firmware you have, your ShadowMountPlus version and your payload loader.
@@ -269,7 +269,7 @@ only be switched off while a custom catalog is in use.
 
 **Restore official catalog** goes back to prosperostore.net alone with signature checks on; the
 catalogs stay listed, switched off. Changes are saved at once and apply when you close and reopen
-ProsperoStore. A single `Custom catalog URL` saved by an earlier version is carried over as a
+PS5 HOME STORE. A single `Custom catalog URL` saved by an earlier version is carried over as a
 custom catalog.
 
 **Verify custom catalog signatures** is on by default and uses the official catalog's built-in
@@ -286,9 +286,9 @@ served from. The manifest must list the SHA-256 of each API JSON file. `manifest
 required only while signature verification is on. API-file hashes, artifact hashes, ZIP
 validation and HTTPS certificate checks remain enforced. A custom catalog's `artifact_url` may
 point at GitHub releases or at that catalog's own host (the same host and port as its API
-address, redirects included), never at another catalog's. That includes ProsperoStore's own
+address, redirects included), never at another catalog's. That includes PS5 HOME STORE's own
 update when it comes from a custom catalog: with the official catalog on, its listing of
-ProsperoStore is the one used. Plain HTTP, self-signed TLS certificates, arbitrary JSON lists,
+PS5 HOME STORE is the one used. Plain HTTP, self-signed TLS certificates, arbitrary JSON lists,
 and downloads from any other host are not supported.
 
 Each API URL and signature mode has its own catalog cache. Re-enabling verification
@@ -388,7 +388,7 @@ in [the catalog's `docs/api.md`](https://github.com/darkxex/ps5-homebrew-catalog
 > [!IMPORTANT]
 > **The catalog is [prosperostore.net](https://prosperostore.net)**, built from
 > [ps5-homebrew-catalog](https://github.com/darkxex/ps5-homebrew-catalog). Developers list
-> their apps there, and ProsperoStore installs what it lists.
+> their apps there, and PS5 HOME STORE installs what it lists.
 
 > [!IMPORTANT]
 > **Built on the [PS5 Native App Boilerplate](https://github.com/blackbearrevived/ps5-native-app-boilerplate)**,

@@ -1,4 +1,4 @@
-// ProsperoStore - The store's own update: where its archive may be downloaded from.
+// PS5 HOME STORE - The store's own update: where its archive may be downloaded from.
 // Copyright (C) 2026 BlackBearReloaded
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The console's update path (src/platform/ps5/self_update_store.cpp) with the kit, the
@@ -72,8 +72,8 @@ static std::vector<std::string> attempt(const std::string &artifact, const std::
 {
     requested.clear();
     catalog::Entry entry;
-    entry.id = "PPSA99000";
-    entry.name = "ProsperoStore";
+    entry.id = "PPSA99001";
+    entry.name = "PS5 HOME STORE";
     entry.version = "1.000.104";
     entry.content_version = "01.000.104";
     entry.artifact = artifact;
@@ -91,13 +91,13 @@ int main()
 {
     using Asked = std::vector<std::string>;
     const std::string own = "https://store.example/api/v1/";
-    const std::string file = "https://store.example/files/PPSA99000.zip";
+    const std::string file = "https://store.example/files/PPSA99001.zip";
     const std::string github =
-        "https://github.com/owner/ProsperoStore/releases/download/v1.000.104/PPSA99000.zip";
+        "https://github.com/aramalzaki/PS5-HOME-STORE/releases/download/v1.000.104/PPSA99001.zip";
     // The custom catalog's own host serves the store's archive, as it does any app's.
     assert(attempt(file, own) == Asked{file});
-    assert(attempt("https://STORE.example/files/PPSA99000.zip", own) ==
-           Asked{"https://STORE.example/files/PPSA99000.zip"});
+    assert(attempt("https://STORE.example/files/PPSA99001.zip", own) ==
+           Asked{"https://STORE.example/files/PPSA99001.zip"});
     // GitHub stays allowed, with a custom catalog or without one.
     assert(attempt(github, own) == Asked{github});
     assert(attempt(github, "") == Asked{github});
@@ -107,10 +107,10 @@ int main()
     assert(attempt(file, std::string(catalog::kDefaultApi)).empty());
     // Only the custom catalog's own host and port, and never the official catalog's places.
     for (const char *other :
-         {"https://cdn.store.example/PPSA99000.zip", "https://store.example:8443/PPSA99000.zip",
-          "https://store.example.evil/PPSA99000.zip", "http://store.example/PPSA99000.zip"})
+         {"https://cdn.store.example/PPSA99001.zip", "https://store.example:8443/PPSA99001.zip",
+          "https://store.example.evil/PPSA99001.zip", "http://store.example/PPSA99001.zip"})
         assert(attempt(other, own).empty());
-    assert(attempt("https://prosperostore.net/PPSA99000.zip", std::string(catalog::kDefaultApi))
+    assert(attempt("https://prosperostore.net/PPSA99001.zip", std::string(catalog::kDefaultApi))
                .empty());
     std::puts("Store self-update download address checks passed.");
 }
