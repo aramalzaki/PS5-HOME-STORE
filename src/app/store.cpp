@@ -1,4 +1,4 @@
-// ProsperoStore - Storefront composition and navigation.
+// PS5 HOME STORE - Storefront composition and navigation.
 // Copyright (C) 2026 BlackBearReloaded
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -134,7 +134,7 @@ constexpr float kInfoX = 96.0f;
 constexpr float kInfoW = 900.0f;
 constexpr float kReadW =
     1180.0f; // the article is wider than the facts: the action box starts at 1288
-// Wide enough for "Manage with ProsperoStore" and its kin in every language.
+// Wide enough for "Manage with PS5 HOME STORE" and its kin in every language.
 constexpr Rect kActionBox{1288.0f, 212.0f, 536.0f, 604.0f};
 constexpr Rect kPageHero{96.0f, 84.0f, 212.0f, 212.0f}; // the icon, when it is the app's picture
 constexpr float kButtonRadius = 18.0f;
@@ -531,13 +531,13 @@ void Screen::open_store_offer(ui::Feedback &feedback)
     buttons.push_back({trs("Update now"), ui::ButtonKind::primary});
     const int update_now = static_cast<int>(buttons.size()) - 1;
     dialog_.open(
-        {ui::StatusKind::info, trf("ProsperoStore {0} is available", {store_offer_version_}),
+        {ui::StatusKind::info, trf("PS5 HOME STORE {0} is available", {store_offer_version_}),
          from_release ? trf("You have {0}. The catalog can't be reached, so this comes from the "
                             "project's GitHub release and is checked against the SHA-256 digest "
-                            "GitHub lists for it. ProsperoStore closes when it is installed.",
+                            "GitHub lists for it. PS5 HOME STORE closes when it is installed.",
                             {self_version_})
                       : trf("You have {0}. The update is checked against the signed catalog, and "
-                            "ProsperoStore closes when it is installed.",
+                            "PS5 HOME STORE closes when it is installed.",
                             {self_version_}),
          std::move(buttons), update_now},
         feedback);
@@ -1899,7 +1899,7 @@ void Screen::update_page(const InputFrame &input, ui::Feedback &feedback)
             ask_id_ = shown.title_id;
             dialog_.open(
                 {ui::StatusKind::question,
-                 trf("Manage {0} with ProsperoStore?", {shown.installed.front().name}),
+                 trf("Manage {0} with PS5 HOME STORE?", {shown.installed.front().name}),
                  trf("{0} doesn't match {1}. We recommend Cancel to keep the contents of your "
                      "original app from being deleted!",
                      {shown.installed.front().name, shown.name}),
@@ -1913,7 +1913,7 @@ void Screen::update_page(const InputFrame &input, ui::Feedback &feedback)
             ask_ = Ask::adopt;
             ask_id_ = shown.title_id;
             dialog_.open({ui::StatusKind::question,
-                          trf("Manage {0} with ProsperoStore?", {shown.name}),
+                          trf("Manage {0} with PS5 HOME STORE?", {shown.name}),
                           trs("Nothing is changed now. From then on its updates are offered "
                               "here. An update replaces the app's whole folder; the previous one, "
                               "with anything you added inside it, is kept in the store's "
@@ -2149,7 +2149,7 @@ void Screen::update(const InputFrame &raw, float dt, ui::Feedback &feedback)
             else
                 notify(trs("The update couldn't start"),
                        state.reason.empty()
-                           ? trs("Open ProsperoStore's page in About to update it.")
+                           ? trs("Open PS5 HOME STORE's page in About to update it.")
                            : state.reason);
         }
     }
@@ -2228,7 +2228,7 @@ void Screen::update(const InputFrame &raw, float dt, ui::Feedback &feedback)
                 if (panel_tab_ == 2)
                     setting_focus_ = std::min(setting_focus_, 4 + static_cast<int>(list.size()));
                 settings_changed = true;
-                notify(trs("Catalog removed"), trs("Close and reopen ProsperoStore to apply."));
+                notify(trs("Catalog removed"), trs("Close and reopen PS5 HOME STORE to apply."));
             }
             else
                 for (const auto &app : apps_)
@@ -2514,7 +2514,7 @@ void Screen::draw_top_bar(const ui::Fonts &fonts)
     list.gradient_rect({0, 0, kWidth, 200.0f}, 0, kDeep.with_alpha(0.7f), kDeep.with_alpha(0.0f));
     list.rotated_rect({kMargin + 2.0f, kTopY - 11.0f, 22.0f, 22.0f}, 5.0f, 0.7854f, kAccent);
     list.rotated_rect({kMargin + 8.0f, kTopY - 5.0f, 10.0f, 10.0f}, 2.0f, 0.7854f, kDeep);
-    const float brand = ui::text(list, fonts.semibold, "PROSPEROSTORE", kMargin + 42.0f,
+    const float brand = ui::text(list, fonts.semibold, "PS5 HOME STORE", kMargin + 42.0f,
                                  centred(kTopY, 22), 22, kInk, gfx::Align::left, 5.0f);
     if (!self_version_.empty())
         ui::text(list, fonts.semibold, short_version(self_version_), kMargin + 42.0f + brand,
@@ -3200,7 +3200,7 @@ void Screen::draw_grid(const ui::Fonts &fonts)
             : library && !inventory_.complete
                 ? i18n::trc("Installed apps are unavailable until their locations can be read.")
             : !query_.empty() ? i18n::trc("Try another app name or developer.")
-            : section_ == 6 ? i18n::trc("Updates for apps installed by ProsperoStore appear here.")
+            : section_ == 6 ? i18n::trc("Updates for apps installed by PS5 HOME STORE appear here.")
             : apps_.empty() ? i18n::trc("Verified apps will appear here when the catalog is ready.")
                             : i18n::trc("Try another section.");
         // While something is on its way an arc draws itself into a full
@@ -3474,13 +3474,13 @@ Screen::Offer Screen::offer(const App &app) const
         const bool newer = catalog::update_available(self_version_, app.available_version);
         out.headline = trs(restart_needed_ ? "Restart to finish"
                            : newer         ? "Update"
-                                           : "This is ProsperoStore");
+                                           : "This is PS5 HOME STORE");
         out.note = newer && !restart_needed_
                        ? self_version_ + "  \xE2\x86\x92  " + app.available_version
                        : trf("Version {0}", {self_version_});
         out.tone = newer || restart_needed_ ? 1 : 0;
         out.reason = restart_needed_
-                         ? trs("Close ProsperoStore and open it again to use the new version.")
+                         ? trs("Close PS5 HOME STORE and open it again to use the new version.")
                      : newer ? std::string()
                              : trs("You are using it right now.");
         if (newer && !restart_needed_)
@@ -3495,7 +3495,7 @@ Screen::Offer Screen::offer(const App &app) const
             {
                 out.armed = true;
                 out.reason = trs("The new version is put in place now and starts the next time "
-                                 "ProsperoStore is opened.");
+                                 "PS5 HOME STORE is opened.");
             }
         }
         return out;
@@ -3524,10 +3524,10 @@ Screen::Offer Screen::offer(const App &app) const
                  installed->path.ends_with("/" + app.console()))
         {
             // Installed by hand, and listed in the catalog: it can be handed over.
-            out.label = trs("Manage with ProsperoStore");
+            out.label = trs("Manage with PS5 HOME STORE");
             out.primary = Order::Kind::adopt;
             out.armed = installer_;
-            out.reason = installer_ ? trs("Installed outside ProsperoStore. Hand it over to get "
+            out.reason = installer_ ? trs("Installed outside PS5 HOME STORE. Hand it over to get "
                                           "its updates here.")
                                     : trs(installer_reason_);
             return out;
@@ -3545,7 +3545,7 @@ Screen::Offer Screen::offer(const App &app) const
     {
         out.headline = trs("Not installable");
         out.note = trs("Published as a disk image");
-        out.reason = trs("Can't be installed by this version of ProsperoStore");
+        out.reason = trs("Can't be installed by this version of PS5 HOME STORE");
     }
     else if (!app.local_only)
     {
@@ -4214,7 +4214,7 @@ void Screen::draw_intro(const ui::Fonts &fonts)
     list.push_opacity(1.0f - tween::smoothstep(intro_leave_ * 2.0f));
     const float name = still ? 1.0f : tween::cubic_out(tween::clamp01((t - 0.45f) / 0.7f));
     if (name > 0.0f)
-        ui::text(list, fonts.semibold, "PROSPEROSTORE", cx, centred(660.0f, 40), 40,
+        ui::text(list, fonts.semibold, "PS5 HOME STORE", cx, centred(660.0f, 40), 40,
                  kInk.with_alpha(name), gfx::Align::center, tween::lerp(26.0f, 11.0f, name));
     const float source = still ? 1.0f : tween::smoothstep((t - 0.8f) / 0.5f);
     if (source > 0.0f)
@@ -4382,7 +4382,7 @@ void Screen::draw(gfx::Renderer &renderer, const ui::Fonts &fonts)
         // The bar that fills while Circle is held; full, the store closes.
         const float filled = tween::clamp01((close_hold_ - kCloseDelay) / kCloseHold);
         const float shown = tween::clamp01((close_hold_ - kCloseDelay) / 0.12f);
-        const std::string_view words = tr("Keep holding to close ProsperoStore");
+        const std::string_view words = tr("Keep holding to close PS5 HOME STORE");
         const float width = fonts.semibold.measure(words, 24) + 132.0f;
         const Rect pill{(kWidth - width) * 0.5f, 842.0f, width, 76.0f};
         overlay_.push_opacity(shown);
@@ -4774,7 +4774,7 @@ void Screen::write_about()
         for (const auto &line : debug_lines_)
             blocks.push_back(Block::bullet(line));
     }
-    blocks.push_back(Block::paragraph(trs("ProsperoStore installs, updates and uninstalls apps "
+    blocks.push_back(Block::paragraph(trs("PS5 HOME STORE installs, updates and uninstalls apps "
                                           "from your selected homebrew catalog.")));
     blocks.push_back(
         Block::key_value(trs("Version"), self_version_.empty() ? trs("Unknown") : self_version_));
@@ -4798,11 +4798,11 @@ void Screen::write_about()
     blocks.push_back(Block::heading(trs("Please note"), 3));
     blocks.push_back(Block::paragraph(
         trs("Apps are published by their own developers, who are responsible for their content "
-            "and licensing. A listing is not a security audit. ProsperoStore and the catalog "
+            "and licensing. A listing is not a security audit. PS5 HOME STORE and the catalog "
             "come without warranty.")));
     blocks.push_back(Block::heading(trs("Where things are"), 3));
-    blocks.push_back(Block::key_value(trs("Store files"), "/data/prosperostore"));
-    blocks.push_back(Block::key_value(trs("Logs"), "/data/prosperostore/logs"));
+    blocks.push_back(Block::key_value(trs("Store files"), "/data/ps5-home-store"));
+    blocks.push_back(Block::key_value(trs("Logs"), "/data/ps5-home-store/logs"));
     blocks.push_back(Block::heading(trs("Thanks"), 3));
     blocks.push_back(Block::paragraph(
         trs("ShadowMountPlus by drakmor puts installed apps on the home screen. Built with "
@@ -5028,7 +5028,7 @@ void Screen::update_panel(const InputFrame &input, ui::Feedback &feedback)
             return refuse(feedback, input.nav_repeat, 0.0f, 0.0f);
         }
         settings_.use_official = !settings_.use_official;
-        notify(trs("Catalog settings saved"), trs("Close and reopen ProsperoStore to apply."));
+        notify(trs("Catalog settings saved"), trs("Close and reopen PS5 HOME STORE to apply."));
     }
     else if (setting == 6)
     {
@@ -5038,8 +5038,8 @@ void Screen::update_panel(const InputFrame &input, ui::Feedback &feedback)
         if (!settings_.custom_active())
             settings_.use_official = true;
         notify(trs("Catalog settings saved"),
-               settings_.use_custom ? trs("Close and reopen ProsperoStore to add your catalog.")
-                                    : trs("Close and reopen ProsperoStore to apply."));
+               settings_.use_custom ? trs("Close and reopen PS5 HOME STORE to add your catalog.")
+                                    : trs("Close and reopen PS5 HOME STORE to apply."));
     }
     else if (setting == 7)
     {
@@ -5084,7 +5084,7 @@ void Screen::update_panel(const InputFrame &input, ui::Feedback &feedback)
         settings_.verify_signatures = true;
         settings_.use_official = true;
         settings_.use_custom = false;
-        notify(trs("Official catalog restored"), trs("Close and reopen ProsperoStore to apply."));
+        notify(trs("Official catalog restored"), trs("Close and reopen PS5 HOME STORE to apply."));
     }
     else
     {
@@ -5219,7 +5219,7 @@ void Screen::draw_panel(const ui::Fonts &fonts, std::uint32_t glass)
     // gold line gliding under it; L1 / R1 at the ends.
     list.rotated_rect({kMargin + 2.0f, kRoomsY - 11.0f, 22.0f, 22.0f}, 5.0f, 0.7854f, kAccent);
     list.rotated_rect({kMargin + 8.0f, kRoomsY - 5.0f, 10.0f, 10.0f}, 2.0f, 0.7854f, kDeep);
-    const float brand = ui::text(list, fonts.semibold, "PROSPEROSTORE", kMargin + 42.0f,
+    const float brand = ui::text(list, fonts.semibold, "PS5 HOME STORE", kMargin + 42.0f,
                                  centred(kRoomsY, 22), 22, kInk, gfx::Align::left, 5.0f);
     if (!self_version_.empty())
         ui::text(list, fonts.semibold, short_version(self_version_), kMargin + 42.0f + brand,
@@ -5410,7 +5410,7 @@ void Screen::draw_panel(const ui::Fonts &fonts, std::uint32_t glass)
         } rows[] = {
             {3, tr("Install location"), tr("Where new apps go: a folder ShadowMountPlus scans."), 0,
              place, true},
-            {4, tr("Check for a newer ProsperoStore"), tr("Asked once at start; a notice appears."),
+            {4, tr("Check for a newer PS5 HOME STORE"), tr("Asked once at start; a notice appears."),
              1, "", settings_.check_updates},
             {5, tr("Sounds"), tr("The interface's own sounds."), 1, "", settings_.sounds},
             {6, tr("Vibration"), tr("A light answer from the controller."), 1, "",
@@ -5430,7 +5430,7 @@ void Screen::draw_panel(const ui::Fonts &fonts, std::uint32_t glass)
             {4, tr("Restore official catalog"),
              tr("Only prosperostore.net, with signature checks, next launch."), 2, trs("Restore"),
              false},
-            {7, "ProsperoStore", tr("Its page updates it."), 2,
+            {7, "PS5 HOME STORE", tr("Its page updates it."), 2,
              restart_needed_ ? trs("Restart to finish")
              : newer         ? trf("Version {0} available", {self->available_version})
                      : trf(self ? "Version {0}, up to date" : "Version {0}", {self_version_}),
@@ -5549,7 +5549,7 @@ void Screen::draw_panel(const ui::Fonts &fonts, std::uint32_t glass)
         list.glow({cx - 56.0f, cy - 56.0f, 112.0f, 112.0f}, 40, 50, kAccent.with_alpha(0.2f));
         list.rotated_rect({cx - 40.0f, cy - 40.0f, 80.0f, 80.0f}, 16.0f, 0.7854f, kAccent);
         list.rotated_rect({cx - 18.0f, cy - 18.0f, 36.0f, 36.0f}, 7.0f, 0.7854f, kDeep);
-        ui::text(list, fonts.display, "ProsperoStore", px + 150.0f, panel.y + 98.0f, 52, kInk);
+        ui::text(list, fonts.display, "PS5 HOME STORE", px + 150.0f, panel.y + 98.0f, 52, kInk);
         float words = ui::text(list, fonts.regular, tr("Apps from "), px + 152.0f, panel.y + 136.0f,
                                22, kInk.with_alpha(0.62f));
         ui::text(list, fonts.semibold,
